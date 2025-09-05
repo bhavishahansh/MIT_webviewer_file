@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <input type="file" accept="image/*" id="fUpload">
+    <div id="status"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <script>
+      var config = JSON.parse(window.AppInventor.getWebViewString());
+      firebase.initializeApp(config);
+
+      document.getElementById("fUpload").addEventListener("change", function(evt) {
+        let file = evt.target.files[0];
+        let ref = firebase.storage().ref("images/" + file.name);
+        ref.put(file).then(() => {
+          ref.getDownloadURL().then(url => {
+            window.AppInventor.setWebViewString(url);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
